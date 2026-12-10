@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daybook</title>
+  <meta name="claude:search" content="Daybook is a daily to-do list and habit tracker styled like a classic paper diary. You tick off repeating daily tasks, edit and reorder them, run a short timer, and write a note for the day. A habit ledger shows streaks and a month calendar shades how much of the routine was done each day. Also known as a habit tracker, daily planner or routine checklist.">
+  <meta name="description" content="A classic daily to-do list and habit ledger.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <p class="kicker">A ledger of days, tasks &amp; habits</p>
+    <h1>Daybook</h1>
+    <div class="dateline">
+      <button class="nav-btn" id="prevDay" aria-label="Previous day">&lsaquo;</button>
+      <span id="dateText"></span>
+      <button class="nav-btn" id="nextDay" aria-label="Next day">&rsaquo;</button>
+    </div>
+    <button class="link-btn" id="todayBtn" hidden>Back to today</button>
+    <p class="motto" id="motto"></p>
+  </header>
+
+  <main class="page">
+    <div class="col">
+      <section class="card tasks-card" aria-labelledby="tasksHeading">
+        <div class="card-head">
+          <h2 id="tasksHeading">Today's Tasks</h2>
+          <button class="btn btn-accent" id="addBtn">+ Add task</button>
+        </div>
+        <div class="progress" aria-live="polite">
+          <div class="progress-bar"><span id="progressFill"></span></div>
+          <p id="progressText"></p>
+        </div>
+        <ul class="task-list" id="taskList"></ul>
+        <p class="hint">Tip: drag tasks by <span aria-hidden="true">⋮⋮</span> to reorder (or focus a task and press Alt + ↑/↓).</p>
+      </section>
+
+      <section class="card" aria-labelledby="notesHeading">
+        <div class="card-head">
+          <h2 id="notesHeading">Notes of the Day</h2>
+        </div>
+        <textarea id="journal" class="journal" rows="5" placeholder="What did you read, learn or think about today?"></textarea>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card" aria-labelledby="ledgerHeading">
+        <div class="card-head">
+          <h2 id="ledgerHeading">Habit Ledger</h2>
+        </div>
+        <div class="ledger-wrap">
+          <table class="ledger" id="ledger"></table>
+        </div>
+        <p class="hint">Click any tick box to fill in a missed day.</p>
+      </section>
+
+      <section class="card" aria-labelledby="calHeading">
+        <div class="card-head">
+          <button class="nav-btn" id="prevMonth" aria-label="Previous month">&lsaquo;</button>
+          <h2 id="calHeading" class="cal-title"></h2>
+          <button class="nav-btn" id="nextMonth" aria-label="Next month">&rsaquo;</button>
+        </div>
+        <div class="calendar" id="calendar"></div>
+        <div class="legend" aria-hidden="true">
+          <span>None</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>All</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <button class="btn" id="exportBtn">Export backup</button>
+    <button class="btn" id="importBtn">Import backup</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+    <button class="btn" id="themeBtn">Theme: Auto</button>
+    <button class="btn btn-accent" id="installBtn" hidden>Install as app</button>
+    <p class="sync" id="syncStatus" aria-live="polite"></p>
+  </footer>
+
+  <dialog id="confirmDialog" class="dialog">
+    <form method="dialog">
+      <p id="confirmText" class="confirm-text"></p>
+      <div class="dialog-actions">
+        <span class="spacer"></span>
+        <button type="submit" class="btn" value="no">Cancel</button>
+        <button type="submit" class="btn btn-danger" value="yes" id="confirmYes">Delete</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="taskDialog" class="dialog">
+    <form id="taskForm" method="dialog">
+      <h2 id="dialogTitle">New Task</h2>
+      <label class="field">
+        <span>Task</span>
+        <input type="text" id="fTitle" required maxlength="120" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>Note <em>(optional)</em></span>
+        <input type="text" id="fNote" maxlength="200" autocomplete="off">
+      </label>
+      <label class="check-field">
+        <input type="checkbox" id="fRepeat" checked>
+        <span>Repeat every day and track as a habit</span>
+      </label>
+      <label class="field">
+        <span>Timer in minutes <em>(0 = no timer)</em></span>
+        <input type="number" id="fTimer" min="0" max="240" step="1" value="0">
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-danger" id="deleteBtn">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn btn-accent">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
